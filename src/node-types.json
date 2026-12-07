@@ -1200,6 +1200,22 @@
     }
   },
   {
+    "type": "cast_type",
+    "named": true,
+    "fields": {
+      "ty": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "_expr",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "catch_clause",
     "named": true,
     "fields": {
@@ -2524,6 +2540,16 @@
     "type": "paren_expr",
     "named": true,
     "fields": {
+      "cast_type": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "cast_type",
+            "named": true
+          }
+        ]
+      },
       "expr": {
         "multiple": false,
         "required": true,

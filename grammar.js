@@ -690,7 +690,8 @@ module.exports = grammar({
         remote: $ => prec.right(PREC.REMOTE, seq(field("module", $.remote_module), field("fun", $._expr))),
         remote_module: $ => prec(PREC.REMOTE, seq(field("module", $._expr), ':')),
 
-        paren_expr: $ => seq('(', field("expr", $._expr), ')'),
+        paren_expr: $ => seq('(', field("expr", $._expr), optional(field("cast_type", $.cast_type)), ')'),
+        cast_type: $ => seq(choice('::', ':>'), field("ty", $._expr)),
         block_expr: $ => seq('begin', sepBy1(',', field("exprs", $._expr)), 'end'),
 
         list: $ => seq(

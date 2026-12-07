@@ -227,3 +227,38 @@ Unchecked cast operator :>
         (ann_var
           (var))
         (var)))))
+
+================================================================================
+Parenthesised casts with expression operands
+================================================================================
+
+casts(Acc) ->
+    {(#{} :: map()), (setelement(1, Acc, ok) :> tuple())}.
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (fun_decl
+    (function_clause
+      (atom)
+      (expr_args
+        (var))
+      (clause_body
+        (tuple
+          (paren_expr
+            (map_expr)
+            (cast_type
+              (call
+                (atom)
+                (expr_args))))
+          (paren_expr
+            (call
+              (atom)
+              (expr_args
+                (integer)
+                (var)
+                (atom)))
+            (cast_type
+              (call
+                (atom)
+                (expr_args)))))))))
