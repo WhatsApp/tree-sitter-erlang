@@ -1,3 +1,6 @@
+0.23.0 (2026-12-07)
+- Parse parenthesised checked (`::`) and unchecked (`:>`) casts with expression operands.
+
 0.22.0 (2026-11-18)
 - Parse the `:?` dynamic pattern marker used by eqwalizer
 
