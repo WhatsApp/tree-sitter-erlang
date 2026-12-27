@@ -100,32 +100,36 @@ const sq_string_base =           /\\([^x\^]|[0-7]{1,3}|x[0-9a-fA-F]{2}|x\{[0-9a-
 // () [] {} <>
 // / | ' " ` #
 
+// The content is taken as written: the string ends at the first closing
+// delimiter, which cannot be escaped.
 const make_verbatim_sigil_string = (sigil) => choice(
-  seq(sigil, /\(/, /([^\)]|\\\))*/, /\)/),
-  seq(sigil, /\[/, /([^\]]|\\\])*/, /\]/),
-  seq(sigil, /\{/, /([^\}]|\\\})*/, /\}/),
-  seq(sigil, /</,  /([^>]|\\>)*/,  />/),
+  seq(sigil, /\(/, /[^\)]*/, /\)/),
+  seq(sigil, /\[/, /[^\]]*/, /\]/),
+  seq(sigil, /\{/, /[^\}]*/, /\}/),
+  seq(sigil, /</,  /[^>]*/,  />/),
 
-  seq(sigil, /\//, /([^\/]|\\\/)*/, /\//),
-  seq(sigil, /\|/, /([^\|]|\\\|)*/, /\|/),
-  seq(sigil, /\'/, /([^\']|\\\')*/, /\'/),
-  seq(sigil, /\"/, /([^\"]|\\\")*/, /\"/),
-  seq(sigil, /\`/, /([^\`]|\\\`)*/, /\`/),
-  seq(sigil, /\#/, /([^\#]|\\\#)*/, /\#/),
+  seq(sigil, /\//, /[^\/]*/, /\//),
+  seq(sigil, /\|/, /[^\|]*/, /\|/),
+  seq(sigil, /\'/, /[^\']*/, /\'/),
+  seq(sigil, /\"/, /[^\"]*/, /\"/),
+  seq(sigil, /\`/, /[^\`]*/, /\`/),
+  seq(sigil, /\#/, /[^\#]*/, /\#/),
 );
 
+// A `\` always starts an escape. If it could also stand for itself, the second
+// one in `~"a\\"` would be able to escape the closing `"`.
 const make_quoted_sigil_string = (sigil) => choice(
-  seq(sigil, /\(/, repeat(choice(/[^\)]/, sq_string_base)), /\)/),
-  seq(sigil, /\[/, repeat(choice(/[^\]]/, sq_string_base)), /\]/),
-  seq(sigil, /\{/, repeat(choice(/[^\}]/, sq_string_base)), /\}/),
-  seq(sigil, /</,  repeat(choice(/[^>]/,  sq_string_base)),  />/),
+  seq(sigil, /\(/, repeat(choice(/[^\)\\]/, sq_string_base)), /\)/),
+  seq(sigil, /\[/, repeat(choice(/[^\]\\]/, sq_string_base)), /\]/),
+  seq(sigil, /\{/, repeat(choice(/[^\}\\]/, sq_string_base)), /\}/),
+  seq(sigil, /</,  repeat(choice(/[^>\\]/,  sq_string_base)),  />/),
 
-  seq(sigil, /\//, repeat(choice(/[^\/]/, sq_string_base)), /\//),
-  seq(sigil, /\|/, repeat(choice(/[^\|]/, sq_string_base)), /\|/),
-  seq(sigil, /\'/, repeat(choice(/[^\']/, sq_string_base)), /\'/),
-  seq(sigil, /\"/, repeat(choice(/[^\"]/, sq_string_base)), /\"/),
-  seq(sigil, /\`/, repeat(choice(/[^\`]/, sq_string_base)), /\`/),
-  seq(sigil, /\#/, repeat(choice(/[^\#]/, sq_string_base)), /\#/),
+  seq(sigil, /\//, repeat(choice(/[^\/\\]/, sq_string_base)), /\//),
+  seq(sigil, /\|/, repeat(choice(/[^\|\\]/, sq_string_base)), /\|/),
+  seq(sigil, /\'/, repeat(choice(/[^\'\\]/, sq_string_base)), /\'/),
+  seq(sigil, /\"/, repeat(choice(/[^\"\\]/, sq_string_base)), /\"/),
+  seq(sigil, /\`/, repeat(choice(/[^\`\\]/, sq_string_base)), /\`/),
+  seq(sigil, /\#/, repeat(choice(/[^\#\\]/, sq_string_base)), /\#/),
 );
 
 ///////////////////////////////////////////////////////////////////////////////

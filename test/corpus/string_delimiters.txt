@@ -558,3 +558,168 @@ f() -> ~b#foo#.
       (expr_args)
       (clause_body
         (string)))))
+
+================================================================================
+quoted sigils ending with an escaped backslash
+================================================================================
+
+f() ->
+  [~(a\\), ~(b)],
+  [~b[a\\], ~[b]],
+  [~s{a\\}, ~{b}],
+  [~<a\\>, ~<b>],
+  [~b/a\\/, ~/b/],
+  [~s|a\\|, ~|b|],
+  [~'a\\', ~'b'],
+  [~b"a\\", ~"b"],
+  [~s`a\\`, ~`b`],
+  [~#a\\#, ~#b#].
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (fun_decl
+    (function_clause
+      (atom)
+      (expr_args)
+      (clause_body
+        (list
+          (string)
+          (string))
+        (list
+          (string)
+          (string))
+        (list
+          (string)
+          (string))
+        (list
+          (string)
+          (string))
+        (list
+          (string)
+          (string))
+        (list
+          (string)
+          (string))
+        (list
+          (string)
+          (string))
+        (list
+          (string)
+          (string))
+        (list
+          (string)
+          (string))
+        (list
+          (string)
+          (string))))))
+
+================================================================================
+quoted sigils with an escaped closing delimiter
+================================================================================
+
+f() ->
+  [~(a\)), ~(b)],
+  [~b[a\]], ~[b]],
+  [~s{a\}}, ~{b}],
+  [~<a\>>, ~<b>],
+  [~b/a\//, ~/b/],
+  [~s|a\||, ~|b|],
+  [~'a\'', ~'b'],
+  [~b"a\"", ~"b"],
+  [~s`a\``, ~`b`],
+  [~#a\##, ~#b#].
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (fun_decl
+    (function_clause
+      (atom)
+      (expr_args)
+      (clause_body
+        (list
+          (string)
+          (string))
+        (list
+          (string)
+          (string))
+        (list
+          (string)
+          (string))
+        (list
+          (string)
+          (string))
+        (list
+          (string)
+          (string))
+        (list
+          (string)
+          (string))
+        (list
+          (string)
+          (string))
+        (list
+          (string)
+          (string))
+        (list
+          (string)
+          (string))
+        (list
+          (string)
+          (string))))))
+
+================================================================================
+verbatim sigils ending with a backslash
+================================================================================
+
+f() ->
+  [~B(a\), ~(b)],
+  [~S[a\], ~[b]],
+  [~B{a\}, ~{b}],
+  [~S<a\>, ~<b>],
+  [~B/a\/, ~/b/],
+  [~S|a\|, ~|b|],
+  [~B'a\', ~'b'],
+  [~S"a\", ~"b"],
+  [~B`a\`, ~`b`],
+  [~S#a\#, ~#b#].
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (fun_decl
+    (function_clause
+      (atom)
+      (expr_args)
+      (clause_body
+        (list
+          (string)
+          (string))
+        (list
+          (string)
+          (string))
+        (list
+          (string)
+          (string))
+        (list
+          (string)
+          (string))
+        (list
+          (string)
+          (string))
+        (list
+          (string)
+          (string))
+        (list
+          (string)
+          (string))
+        (list
+          (string)
+          (string))
+        (list
+          (string)
+          (string))
+        (list
+          (string)
+          (string))))))
